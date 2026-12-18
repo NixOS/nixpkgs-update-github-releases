@@ -308,8 +308,8 @@ def skipPrerelease(release):
         "snapshot",
         "testing",
     ]
-
-    return any(marker in release for marker in markers)
+    
+    return any(re.search(f"(?<![A-Za-z]){marker}(?![A-Za-z])", release) for marker in markers)
 
 
 # Returns either a date object or none.
